@@ -1,3 +1,30 @@
 FROM hf.co/Stef500/CroissantLLM_ft_translation_GGUF
 
-PARAMETER temperature 0
+# Paramètres pour améliorer l'adhérence au prompt
+PARAMETER temperature 0.1
+PARAMETER top_p 0.9
+PARAMETER top_k 40
+PARAMETER repeat_penalty 1.1
+PARAMETER num_ctx 4096
+
+# Template de chat pour bien structurer les prompts
+TEMPLATE """{{ if .System }}<|system|>
+{{ .System }}
+{{ end }}{{ if .Prompt }}<|user|>
+{{ .Prompt }}
+{{ end }}<|assistant|>
+"""
+
+# Séquences d'arrêt pour éviter les générations trop longues
+PARAMETER stop "<|user|>"
+PARAMETER stop "<|system|>"
+PARAMETER stop "\n\n"
+
+# Prompt système spécialisé pour la traduction et correction
+SYSTEM """Vous êtes un assistant spécialisé en traduction et correction de texte français. Votre rôle est de :
+1. Traduire fidèlement du texte vers le français
+2. Corriger les erreurs grammaticales et orthographiques
+3. Améliorer la fluidité tout en préservant le sens original
+4. Répondre de manière concise et précise
+
+Suivez exactement les instructions données et ne déviez pas du sujet demandé."""
