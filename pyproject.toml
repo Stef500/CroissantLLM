@@ -1,0 +1,14 @@
+[project]
+name = "croissantllm"
+version = "0.1.0"
+description = "Convertisseur de modèles HuggingFace vers GGUF pour CroissantLLM"
+requires-python = ">=3.12"
+dependencies = [
+    "transformers",
+    "sentencepiece",
+    "huggingface-hub",
+    "numpy",
+    "click",
+    "torch",
+    "mistral-common>=1.2.0",
+]

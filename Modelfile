@@ -1,0 +1,3 @@
+FROM hf.co/Stef500/CroissantLLM_ft_translation_GGUF
+
+PARAMETER temperature 0
